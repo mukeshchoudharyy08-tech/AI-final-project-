@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#11120D" />
+    <meta
+      name="description"
+      content="BUILDNEST — Where Ideas Meet Builders. Connect with founders, developers, designers, and engineers to build startups and projects together."
+    />
+    <title>BUILDNEST — Where Ideas Meet Builders</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('buildnest_theme') || 'dark';
+          var sysLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+          var resolved = saved === 'system' ? (sysLight ? 'light' : 'dark') : saved;
+          var root = document.documentElement;
+          root.classList.remove('dark', 'light');
+          root.classList.add(resolved === 'light' ? 'light' : 'dark');
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[var(--bn-bg)] text-[var(--bn-text)] antialiased selection:bg-[var(--bn-teal)]/30 selection:text-[var(--bn-text)]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

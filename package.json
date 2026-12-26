@@ -1,0 +1,43 @@
+{
+  "name": "buildnest",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "BUILDNEST — Where Ideas Meet People Who Build Them. Professional Startup & Collaboration Network.",
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c blue,cyan \"npx tsx watch server/index.ts\" \"vite\"",
+    "dev:web": "vite",
+    "dev:api": "npx tsx watch server/index.ts",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:e2e": "npx tsx tests/api-e2e.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.90.0",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "framer-motion": "^12.4.7",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.2.0",
+    "ws": "^8.18.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.13.5",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@types/ws": "^8.5.14",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "tailwindcss": "^4.0.9",
+    "tsx": "^4.19.3",
+    "typescript": "~5.7.2",
+    "vite": "^6.1.1",
+    "vitest": "^3.0.7"
+  }
+}
